@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta name="theme-color" content="#f3a8c5" />
+<title>Japan Couple Trip App</title>
+<style>
+:root{--bg:#fff8fb;--surface:#fffdfd;--surface2:#fff1f6;--surface3:#ffe4ee;--text:#4c3341;--muted:#866977;--primary:#ea84ad;--primary2:#d95f95;--success:#7ac294;--border:rgba(94,57,75,.12);--shadow:0 12px 28px rgba(225,131,170,.14);--radius:22px;}
+*{box-sizing:border-box} html,body{margin:0;padding:0;background:linear-gradient(180deg,#fff8fb 0%,#fff0f6 100%);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang TC","Noto Sans TC",sans-serif;color:var(--text)}
+a{color:inherit} button{font:inherit}
+.app{max-width:430px;margin:0 auto;min-height:100vh;padding-bottom:92px;background:radial-gradient(circle at top right,#ffd8e8 0%,transparent 30%),var(--bg)}
+.topbar{position:sticky;top:0;z-index:50;padding:16px 18px 12px;background:rgba(255,248,251,.92);backdrop-filter:blur(14px);border-bottom:1px solid var(--border)}
+.pill{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border-radius:999px;background:var(--surface2);color:var(--primary2);font-size:12px;font-weight:800}
+.hero,.section{padding:18px} .hero-card{background:linear-gradient(145deg,#fffefe 0%,#fff0f6 100%);border:1px solid var(--border);border-radius:28px;padding:18px;box-shadow:var(--shadow)}
+.title{font-size:26px;line-height:1.18;margin:0;font-weight:900} .sub{margin:8px 0 0;font-size:13px;line-height:1.6;color:var(--muted)}
+.tabs{display:flex;gap:8px;margin-top:16px} .tab-pill{flex:1;border:none;border-radius:999px;padding:11px 0;background:var(--surface);color:var(--muted);font-size:13px;font-weight:800;border:1px solid var(--border)} .tab-pill.active{background:var(--primary);color:#fff;border-color:transparent}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px} .stat{background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:12px} .stat .n{font-size:18px;font-weight:900;color:var(--primary2)} .stat .l{font-size:11px;color:var(--muted);margin-top:4px}
+.hidden{display:none!important} .section-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px} .section-head h2{margin:0;font-size:18px} .hint{font-size:11px;color:var(--muted)}
+.days,.todo-sections,.place-list{display:grid;gap:12px}
+.day-card,.todo-card,.place-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow)}
+.day-toggle{width:100%;border:none;background:none;padding:16px;display:flex;justify-content:space-between;align-items:center;text-align:left} .day-title{font-size:16px;font-weight:900} .day-sub{font-size:12px;color:var(--muted);margin-top:4px} .arrow{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--surface2);color:var(--primary2);font-weight:900;transition:transform .2s ease} .day-card.open .arrow{transform:rotate(180deg)}
+.timeline{display:none;padding:0 16px 16px;gap:10px} .day-card.open .timeline{display:grid} .slot{display:grid;grid-template-columns:54px 1fr;gap:8px} .time{padding:9px 6px;border-radius:14px;background:var(--surface2);text-align:center;font-size:11px;font-weight:900;color:var(--primary2);height:fit-content} .content{background:var(--surface2);padding:12px;border-radius:16px} .row{display:flex;flex-wrap:wrap;gap:6px;align-items:center} .place{font-size:14px;font-weight:900} .badge{padding:4px 8px;border-radius:999px;font-size:10px;font-weight:800} .b1{background:#ffd8e6;color:#bf4f7d} .b2{background:#dff2e7;color:#4b8c64} .b3{background:#efe2ff;color:#7c53aa} .meta{display:grid;gap:4px;margin-top:7px;font-size:12px;color:var(--muted);line-height:1.55}
+.progress{height:10px;border-radius:999px;background:var(--surface2);border:1px solid var(--border);overflow:hidden} .progress>div{height:100%;width:0;background:linear-gradient(90deg,var(--primary),#f6afc9)} .todo-card{padding:14px} .todo-title{font-size:15px;font-weight:900;margin-bottom:8px} .todo-list{display:grid;gap:8px} .todo{display:flex;gap:10px;align-items:flex-start;padding:10px;border-radius:16px;background:var(--surface2)} .check{width:22px;height:22px;border-radius:50%;border:2px solid var(--primary);background:#fff;position:relative;flex:0 0 auto} .todo.done .check{background:var(--success);border-color:var(--success)} .todo.done .check:after{content:'✓';position:absolute;left:5px;top:0;color:#fff;font-size:13px;font-weight:900} .todo-main{font-size:13px;font-weight:700;line-height:1.45}
+.place-card{padding:14px} .place-top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start} .place-name{font-size:15px;font-weight:900} .place-city{font-size:12px;color:var(--muted);margin-top:4px} .tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px} .tag{padding:4px 8px;border-radius:999px;background:var(--surface2);font-size:10px;font-weight:800;color:var(--primary2)} .info{display:grid;gap:6px;margin-top:12px;font-size:12px;color:var(--muted);line-height:1.55}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px} .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:11px 12px;border-radius:14px;text-decoration:none;font-size:12px;font-weight:800;border:1px solid var(--border)} .btn-primary{background:var(--primary);color:#fff;border-color:transparent} .btn-soft{background:var(--surface2);color:var(--primary2)}
+.nav{position:fixed;left:50%;transform:translateX(-50%);bottom:14px;width:min(394px,calc(100vw - 24px));display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:10px;border-radius:999px;background:rgba(255,255,255,.94);backdrop-filter:blur(16px);border:1px solid var(--border);box-shadow:var(--shadow)} .nav div{text-align:center;padding:9px 4px;border-radius:999px;font-size:12px;font-weight:800;color:var(--muted)} .nav .active{background:var(--primary);color:#fff}
+
+.visited-btn.active{background:#dff2e7;color:#4b8c64;border-color:transparent}
+
+
+.weather-card{background:var(--surface);border:1px solid var(--border);border-radius:18px;box-shadow:var(--shadow);padding:14px}.weather-card.rainy{background:linear-gradient(180deg,#fff2f8 0%,#ffe8f2 100%);border-color:rgba(217,95,149,.34)}.rain-alert{display:inline-flex;align-items:center;gap:6px;margin-top:8px;padding:6px 10px;border-radius:999px;background:#ffd8e6;color:#bf4f7d;font-size:11px;font-weight:800}.weather-top{display:flex;justify-content:space-between;align-items:center}.weather-date{font-size:14px;font-weight:900}.weather-desc{font-size:12px;color:var(--muted);margin-top:4px}.weather-icon{width:44px;height:44px;border-radius:14px;background:var(--surface2);display:grid;place-items:center;font-size:22px;color:var(--primary2)}.weather-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}.mini{background:var(--surface2);border-radius:14px;padding:10px}.mini .k{font-size:10px;color:var(--muted)}.mini .v{font-size:14px;font-weight:900;color:var(--primary2);margin-top:4px}
+
+textarea:focus{outline:2px solid var(--primary);outline-offset:2px}.phrase-btn{border:none}
+
+.btn,.tab-pill,.nav div,.day-toggle{position:relative;overflow:visible}
+.btn:before,.btn:after,.tab-pill:before,.tab-pill:after,.nav div:before,.nav div:after,.day-toggle:before,.day-toggle:after{content:'';position:absolute;top:-8px;width:12px;height:18px;background:#ffe7f1;border:1.8px solid #ebb0c8;border-bottom:none;border-radius:999px 999px 10px 10px;z-index:0;box-shadow:0 1px 0 rgba(255,255,255,.8) inset}
+.btn:before,.tab-pill:before,.nav div:before,.day-toggle:before{left:50%;margin-left:-16px;transform:rotate(-16deg)}
+.btn:after,.tab-pill:after,.nav div:after,.day-toggle:after{left:50%;margin-left:2px;transform:rotate(16deg)}
+.btn > *, .tab-pill > *, .day-toggle > *{position:relative;z-index:1}
+.nav div{overflow:visible}
+.nav div:before,.nav div:after{top:-6px;width:10px;height:15px;left:50%}
+.nav div:before{margin-left:-11px}
+.nav div:after{margin-left:1px}
+.day-toggle:before{left:50%;margin-left:-18px}.day-toggle:after{left:50%;margin-left:2px}
+
+
+[data-view="translate"] .btn:before,[data-view="translate"] .btn:after,
+[data-view="translate"] .tab-pill:before,[data-view="translate"] .tab-pill:after,
+[data-view="translate"] .day-toggle:before,[data-view="translate"] .day-toggle:after,
+[data-view="translate"] .nav div:before,[data-view="translate"] .nav div:after{display:none}
+
+
+.day-toggle:before,.day-toggle:after{display:none}
+
+
+.qr-box{margin-top:12px;border:1px dashed #efb6cb;background:#fff7fb;border-radius:18px;min-height:110px;display:flex;align-items:center;justify-content:center;color:#c5779b;font-weight:800;letter-spacing:.04em}.ticket-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}.ticket-status{padding:6px 10px;border-radius:999px;background:#ffe1ec;color:#c05f8b;font-size:11px;font-weight:800}.ticket-status.pending{background:#fff1d8;color:#b07a00}.ticket-meta{display:grid;gap:6px;margin-top:12px;font-size:13px;color:var(--muted)}
+
+
+</style>
+</head>
+<body>
+<main class="app">
+<header class="topbar"><div class="pill">🌸💕Regina👧 & Michael👦Japan Trip</div></header>
+<section class="hero"><div class="hero-card"><h1 class="title">14 天日本旅行<br>行程・待辦・想去的地方</h1><p class="sub"></p><div class="tabs"><button class="tab-pill active" data-tab="itinerary">行程</button><button class="tab-pill" data-tab="todos">待辦</button><button class="tab-pill" data-tab="places">地點</button><button class="tab-pill" data-tab="weather">天氣</button><button class="tab-pill" data-tab="translate">翻譯</button><button class="tab-pill" data-tab="tickets">票券</button></div><div class="stats"><div class="stat"><div class="n">7 天</div><div class="l">東京已排好</div></div><div class="stat"><div class="n" id="todoSummary">0 / 0</div><div class="l">待辦完成</div></div><div class="stat"><div class="n">5/8–5/21</div><div class="l">旅行天氣</div></div></div></div></section>
+<section class="section" data-view="itinerary"><div class="section-head"><h2>東京 Day 1–7 時間軸</h2><span class="hint">點每日卡片展開</span></div><div class="days" id="daysWrap"></div></section>
+<section class="section hidden" data-view="todos"><div class="section-head"><h2>行前 & 旅途中待辦</h2><span class="hint">兩個人一起勾</span></div><div class="progress"><div id="progressBar"></div></div><div class="todo-sections" id="todoSections" style="margin-top:12px"></div></section>
+<section class="section hidden" data-view="places"><div class="section-head"><h2>想去的地方</h2><span class="hint">每個都可直接查看地圖</span></div><div class="place-list" id="placeList"></div></section>
+
+<section class="section hidden" data-view="weather"><div class="section-head"><h2>天氣報告</h2><span class="hint">東京與名古屋 2026/5/8–5/21 天氣</span></div><div class="tabs" style="margin-top:0;margin-bottom:12px"><button class="tab-pill active" data-weather-city="tokyo">東京</button><button class="tab-pill" data-weather-city="nagoya">名古屋</button></div><div id="weatherStatus" class="hint" style="margin-bottom:10px">天氣資料準備中…</div><div class="days" id="weatherDays"></div></section>
+<section class="section hidden" data-view="translate"><div class="section-head"><h2>旅行翻譯</h2><span class="hint">中文 ↔ 日語 快速切換</span></div><div class="todo-card" style="padding:16px"><div class="tabs" style="margin-top:0;margin-bottom:12px"><button class="tab-pill active" data-translate-mode="zh-ja">中文 → 日語</button><button class="tab-pill" data-translate-mode="ja-zh">日語 → 中文</button></div><div class="info" style="margin-top:0"><div><strong>輸入內容</strong></div></div><textarea id="translateInput" placeholder="例如：請問洗手間在哪裡？" style="width:100%;min-height:120px;margin-top:8px;border:1px solid var(--border);border-radius:16px;padding:14px;font:inherit;color:var(--text);background:var(--surface2);resize:vertical"></textarea><div class="actions"><button class="btn btn-primary" id="openGoogleTranslate">用 Google Translate 翻譯</button><button class="btn btn-soft" id="playTranslationText">播放朗讀 🔊</button><button class="btn btn-soft" id="stopTranslationText">停止 ⏹</button><a class="btn btn-soft" href="https://translate.google.com/" target="_blank" rel="noopener noreferrer">打開 Google Translate</a><a class="btn btn-soft" href="https://www.deepl.com/translator" target="_blank" rel="noopener noreferrer">打開 DeepL</a></div><div id="speechHint" class="hint" style="margin-top:10px">可直接朗讀輸入框內容；中文 → 日語 會優先用日文聲音，日語 → 中文 會優先用中文聲音。</div><div class="info" style="margin-top:12px"><div><strong>常用句</strong></div></div><div class="tags" id="phraseButtons" style="margin-top:8px"></div></div></section><section class="section hidden" data-view="tickets"><div class="section-head"><h2>票券 / QR 專區</h2><span class="hint">把預約、截圖、入場資訊集中放一起</span></div><div class="tabs" style="margin-top:0;margin-bottom:12px"><button class="tab-pill active" data-ticket-filter="all">全部</button><button class="tab-pill" data-ticket-filter="tokyo">東京</button><button class="tab-pill" data-ticket-filter="nagoya">名古屋</button><button class="tab-pill" data-ticket-filter="booked">已預約</button></div><div class="place-list" id="ticketList"></div></section><nav class="nav"><div class="active" data-tab="itinerary">行程</div><div data-tab="todos">待辦</div><div data-tab="places">地點</div><div data-tab="tickets">票券</div></nav>
+</main>
+<script>
+const itineraryDays = [{"day": 1, "title": "澀谷抵達日", "subtitle": "入住、認路、逛街、Shibuya Sky", "slots": [{"timeLabel": "早上", "place": "抵達、入住，附近散步認路", "tags": ["輕鬆"], "detail": ["地點：澀谷", "交通：機場 → 住宿，依班機搭電車或利木津巴士，再步行到飯店。", "吃飯：住宿附近或澀谷站周邊簡單吃。", "備註：第一天不要排太滿，先熟悉環境即可。"]}, {"timeLabel": "下午", "place": "澀谷十字路口、澀谷 109", "tags": ["逛街"], "detail": ["交通：以澀谷站周邊步行為主。", "吃飯：澀谷百貨或商場美食街午餐。", "備註：以逛街為主，慢慢走。"]}, {"timeLabel": "晚上", "place": "Shibuya Sky 夜景", "tags": ["需預約"], "detail": ["交通：住宿 → 澀谷 Scramble Square，步行或館內直結移動。", "吃飯：澀谷站周邊晚餐。", "備註：預留排隊與安檢時間，不要太晚回。"]}]}, {"day": 2, "title": "原宿可愛系日", "subtitle": "神社、竹下通、SANRIO、動物咖啡館", "slots": [{"timeLabel": "早上", "place": "東鄉神社 或 日枝神社", "tags": ["拍照散步"], "detail": ["交通：JR 山手線或 Metro 到原宿站 / 明治神宮前站 / 溜池山王站後步行。", "吃飯：原宿輕食店或便利店早餐。", "備註：早上神社人較少，氛圍比較好。"]}, {"timeLabel": "下午", "place": "竹下通 + SANRIO CAFE", "tags": ["可愛購物"], "detail": ["交通：神社步行或轉 Metro 到原宿 / 明治神宮前。", "吃飯：SANRIO CAFE 或竹下通周邊午餐 / 甜點。", "備註：慢慢挑選，不用一次逛太多。"]}, {"timeLabel": "晚上", "place": "動物咖啡館", "tags": ["先預約"], "detail": ["選項：Samoyed / Capybara / mipig / 豆柴擇一。", "交通：原宿站周邊步行 5–10 分鐘。", "備註：活動前後可在原宿或澀谷簡單吃晚餐。"]}]}, {"day": 3, "title": "豐洲輕鬆日", "subtitle": "市場早餐、回飯店休息、teamLab", "slots": [{"timeLabel": "早上", "place": "豐洲市場", "tags": ["壽司早餐"], "detail": ["交通：搭百合海鷗線到市場前站直結。", "吃飯：市場內壽司或海鮮丼。", "備註：注意休市日與營業時間。"]}, {"timeLabel": "下午", "place": "回住宿休息", "tags": ["保留體力"], "detail": ["交通：市場前站 → 住宿最近車站。", "吃飯：住宿附近咖啡店或輕食。", "備註：刻意安排輕鬆一點，整理照片也可以。"]}, {"timeLabel": "晚上", "place": "teamLab Planets", "tags": ["傍晚時段"], "detail": ["交通：新豐洲站步行約 1–2 分鐘。", "吃飯：結束後回豐洲或澀谷吃晚餐。", "備註：穿方便脫鞋與不怕濕的褲子。"]}]}, {"day": 4, "title": "秋葉原到淺草", "subtitle": "電器動漫、雷門、淺草寺、玩具店", "slots": [{"timeLabel": "早上", "place": "秋葉原逛街", "tags": ["依興趣選店"], "detail": ["交通：JR 山手線 / 京濱東北線 / 總武線 或 Metro 日比谷線。", "吃飯：秋葉原咖啡店或連鎖餐廳早午餐。", "備註：不必把所有店都逛完。"]}, {"timeLabel": "下午", "place": "雷門、淺草寺、山城屋", "tags": ["邊走邊吃"], "detail": ["交通：秋葉原站 → 淺草站，搭銀座線或都營淺草線。", "吃飯：仲見世通小吃當午餐。", "備註：可以不排正式餐廳。"]}, {"timeLabel": "晚上", "place": "回住宿途中晚餐", "tags": ["早點休息"], "detail": ["交通：淺草站 → 住宿最近車站。", "吃飯：上野 / 淺草 / 澀谷都可。", "備註：當天走路很多，選近一點。"]}]}, {"day": 5, "title": "東京迪士尼日", "subtitle": "樂園或 DisneySea，整天待在園區", "slots": [{"timeLabel": "早上", "place": "前往舞濱", "tags": ["提早出門"], "detail": ["交通：搭 JR 京葉線 / 武藏野線到舞濱站。", "吃飯：園區內早餐或早午餐。", "備註：預留進園排隊與安檢時間。"]}, {"timeLabel": "下午", "place": "園內設施、遊行、拍照", "tags": ["以園區節奏為主"], "detail": ["交通：園內步行與排隊移動。", "吃飯：園區內餐廳或快餐店午餐。", "備註：中間記得多休息。"]}, {"timeLabel": "晚上", "place": "回市區", "tags": ["很累的一天"], "detail": ["交通：舞濱站 → 住宿最近車站，轉乘回飯店。", "吃飯：近住宿的餐廳或便利店簡單吃。", "備註：不再安排其他景點。"]}]}, {"day": 6, "title": "庭園與甜點日", "subtitle": "濱離宮、人氣甜點店、市中心自由活動", "slots": [{"timeLabel": "早上", "place": "濱離宮恩賜庭園", "tags": ["慢走拍照"], "detail": ["交通：搭到汐留站 / 濱松町站再步行。", "吃飯：附近咖啡店或便利店早餐。", "備註：庭園 9:00 開門。"]}, {"timeLabel": "下午", "place": "PÂTISSERIE ASAKO IWAYANAGI", "tags": ["甜點重點"], "detail": ["交通：轉東急大井町線到等々力站步行約 3 分鐘。", "吃飯：甜點店內享用午茶或午餐。", "備註：熱門時段建議提早到或先查預約。"]}, {"timeLabel": "晚上", "place": "澀谷 / 新宿自由活動", "tags": ["購物補拍照"], "detail": ["交通：等々力站 → 澀谷 / 新宿。", "吃飯：澀谷或新宿好好吃一餐。", "備註：以慢慢逛 + 吃好一點為主。"]}]}, {"day": 7, "title": "東京收尾日", "subtitle": "回訪最愛區域、買手信、預約餐廳", "slots": [{"timeLabel": "早上", "place": "回最喜歡的區域", "tags": ["完全彈性"], "detail": ["選項：澀谷 / 原宿 / 秋葉原。", "交通：JR 山手線或 Metro 即可。", "吃飯：該區附近簡單吃早餐。"]}, {"timeLabel": "下午", "place": "採買手信、藥妝、超市", "tags": ["整理行李"], "detail": ["交通：住宿附近或熱門購物區步行 + 短程電車。", "吃飯：商場或超市附近午餐。", "備註：記得預留回住宿整理行李時間。"]}, {"timeLabel": "晚上", "place": "銀座 / 中目黑預約餐廳", "tags": ["東京收尾"], "detail": ["選項：Meat & Cheese Forne、Ginza Orions 或其他想試餐廳。", "交通：依區域搭 Metro 或東急線。", "備註：作為東京最後一晚的完整收尾。"]}]}];
+const todoSections = [{"id": "pre_trip", "title": "行前必辦（文件 & 預約）", "items": [{"label": "確認兩人護照有效期限"}, {"label": "確認出發與回程機票（訂單編號、航班時間、行李額度）"}, {"label": "確認東京、名古屋住宿（訂單、入住退房時間、地址、最近車站）"}, {"label": "旅遊保險（保單號碼、緊急聯絡電話）"}, {"label": "上網方案（eSIM / SIM / Wi‑Fi 蛋，啟用日期與 QR code 截圖）"}, {"label": "機場 ↔ 市區交通（Skyliner / NEX 等方案確認）"}, {"label": "新幹線 / 特急（東京 ↔ 名古屋，是否要先劃位）"}, {"label": "地鐵一日券或 IC 卡（Suica / PASMO / TOICA 等）"}, {"label": "預約 Shibuya Sky 日落前後時段"}, {"label": "預約 teamLab Planets 入場時段"}, {"label": "購買東京迪士尼 / DisneySea 門票並決定哪一園"}, {"label": "決定是否去 Sanrio Puroland 並預約門票"}, {"label": "預約 Day 2 動物咖啡館（Samoyed / Capybara / mipig 等）"}, {"label": "預約想吃的餐廳（例如 Kurogi、Meat & Cheese Forne 等）"}]}, {"id": "money", "title": "金錢 & 支付工具", "items": [{"label": "換好日圓現金（依 14 天預算準備）"}, {"label": "確認預算表（交通 4 萬、飲食 10 萬、門票 4 萬、購物 15 萬、雜項 1 萬）"}, {"label": "信用卡（VISA / Master / JCB）已開啟海外刷卡"}, {"label": "IC 交通卡（Suica / PASMO / ICOCA）綁定手機或準備實體卡"}]}, {"id": "electronics", "title": "電子用品", "items": [{"label": "兩支手機充飽電並備份重要資料"}, {"label": "準備行動電源與充電器"}, {"label": "日本用轉換插頭（扁腳 A 型）"}, {"label": "線材：Type‑C / Lightning / USB 皆備"}, {"label": "相機電池充飽、記憶卡空間足夠（如有帶相機）"}, {"label": "兩人耳機電量與連線確認"}]}, {"id": "clothes", "title": "衣物 & 日常用品", "items": [{"label": "薄長袖、短袖、薄外套、舒適褲子（依 14 天搭配）"}, {"label": "至少一雙很好走的球鞋，可加一雙替換鞋"}, {"label": "內衣、襪子、睡衣（依預計洗衣頻率準備）"}, {"label": "摺疊雨傘或輕便雨衣"}, {"label": "日用小背包 / 側背包、行李箱鎖頭"}]}, {"id": "toiletries", "title": "盥洗 & 保養", "items": [{"label": "牙刷牙膏（Airbnb 不一定提供）"}, {"label": "洗面乳、保養品、化妝品小分裝"}, {"label": "梳子、髮圈"}, {"label": "隱形眼鏡、護理液、眼鏡"}, {"label": "速乾毛巾或個人毛巾"}]}, {"id": "health", "title": "藥品 & 健康用品", "items": [{"label": "腸胃藥（兩人常用品牌）"}, {"label": "感冒藥、止痛藥"}, {"label": "貼布、酸痛貼"}]}].map(s => ({...s, items:s.items.map(i => ({...i, done:false})) }));
+const places = [{"id": "shibuya_sky", "name": "Shibuya Sky", "type": ["展望台", "夜景"], "city_area": "東京・澀谷區", "address": "東京都渋谷区渋谷2-24-12 Shibuya Scramble Square 14F,45F,46F 等樓層", "nearest_station": "JR / Metro「澀谷站」直結（各線出閘後依 Shibuya Scramble Square 指示）", "opening_hours": "約 10:00–22:30，最後入場 21:20；不定期臨時休館，需查官網", "budget_jpy": "成人網上約 2,700–3,400 JPY；現場約 3,000–3,700 JPY", "reservation": "建議網上預約，於官方或 KKday / Klook 等平台選擇入場時段；旺季現場票可能售罄", "links": [{"label": "KKday", "url": "https://www.kkday.com/en/product/133300-shibuya-sky-observatory-e-ticket-tokyo"}], "mapQuery": "Shibuya Sky Tokyo"}, {"id": "tokyo_disneyland", "name": "東京迪士尼樂園", "type": ["主題樂園"], "city_area": "千葉縣・浦安市（東京迪士尼度假區）", "address": "千葉県浦安市舞浜1-1", "nearest_station": "JR 京葉線 / 武藏野線「舞濱站」步行約 5–10 分鐘，或乘 Resort Line 到「東京迪士尼樂園站」", "opening_hours": "多數日子約 9:00–21:00；營運時間依官方日曆為準，全年無固定休園日", "budget_jpy": "1 日券成人約 9,400–10,900 JPY，視日期變動", "reservation": "必須事先於官方網站或 App 購買指定日期門票；現場不一定能買到票", "links": [{"label": "官方日曆", "url": "https://www.tokyodisneyresort.jp/en/tdr/calendar.html"}], "mapQuery": "Tokyo Disneyland"}, {"id": "tokyo_disneysea", "name": "東京迪士尼海洋", "type": ["主題樂園"], "city_area": "千葉縣・浦安市", "address": "千葉県浦安市舞浜1-13", "nearest_station": "JR「舞濱站」後轉乘 Resort Line 至「東京迪士尼海洋站」", "opening_hours": "多數日子約 9:00–21:00；營運時間依官方日曆為準", "budget_jpy": "1 日券成人約 9,400–10,900 JPY，與樂園相若", "reservation": "需於官方網站或 App 預先購票選定入園日，不建議當日才找票", "links": [{"label": "官方日曆", "url": "https://www.tokyodisneyresort.jp/en/tdr/calendar.html"}], "mapQuery": "Tokyo DisneySea"}, {"id": "teamlab_planets", "name": "teamLab Planets TOKYO DMM", "type": ["數位藝術展", "體驗型展館"], "city_area": "東京・江東區（豐洲）", "address": "東京都江東区豊洲6-1-16", "nearest_station": "百合海鷗線「新豐洲站」步行約 1–2 分鐘；或「豐洲站」步行約 10 分鐘", "opening_hours": "每日約 9:00–22:00，最後入場 21:00；維護時可能調整，需查官網", "budget_jpy": "成人門票約 3,200–3,800 JPY，依日期 / 時段而定", "reservation": "建議必先於官方或售票平台預約購票並選入場時段；現場票數量有限且可能售罄", "links": [], "mapQuery": "teamLab Planets TOKYO DMM"}, {"id": "toyosu_market", "name": "豐洲市場", "type": ["市場", "海鮮"], "city_area": "東京・江東區（豐洲）", "address": "東京都江東区豊洲6-6-1", "nearest_station": "百合海鷗線「市場前站」直結", "opening_hours": "訪客路線一般為 5:00–17:00；星期日、國定假日及指定休市日休息", "budget_jpy": "參觀免費；吃壽司或海鮮丼約 1,500–4,000 JPY", "reservation": "參觀不用預約；部分人氣壽司店可預約，部分只接受現場排隊", "links": [{"label": "東京都說明", "url": "https://www.english.metro.tokyo.lg.jp/w/016-101-003992"}], "mapQuery": "Toyosu Market"}, {"id": "shibuya109", "name": "澀谷109", "type": ["購物", "百貨"], "city_area": "東京・澀谷區", "address": "東京都渋谷区道玄坂2-29-1", "nearest_station": "澀谷站各線步行約 3–5 分鐘", "opening_hours": "通常 10:00–21:00，除 1 月 1 日外多數日子營業", "budget_jpy": "逛街免費；購物約 3,000–10,000+ JPY", "reservation": "不需預約", "links": [{"label": "官方資訊", "url": "https://www.shibuya109.jp/"}], "mapQuery": "Shibuya 109"}, {"id": "togo_shrine", "name": "東鄉神社", "type": ["神社", "拍照散步"], "city_area": "東京・澀谷區（原宿）", "address": "東京都渋谷区神宮前1-5-3", "nearest_station": "JR 原宿站或明治神宮前站步行約 5 分鐘", "opening_hours": "境內約 6:00–17:00", "budget_jpy": "參拜免費；香油錢約 100–500 JPY", "reservation": "一般參拜不用預約", "links": [], "mapQuery": "Togo Shrine Harajuku"}, {"id": "hie_shrine", "name": "日枝神社", "type": ["神社", "拍照散步"], "city_area": "東京・千代田區（永田町）", "address": "東京都千代田区永田町2-10-5", "nearest_station": "溜池山王站、國會議事堂前站步行約 3–5 分鐘", "opening_hours": "境內約 5:00–17:00", "budget_jpy": "參拜免費；香油錢約 100–500 JPY", "reservation": "一般參拜不用預約", "links": [], "mapQuery": "Hie Shrine Tokyo"}, {"id": "sanrio_puroland", "name": "Sanrio Puroland", "type": ["室內樂園", "Sanrio"], "city_area": "東京・多摩市（多摩中心）", "address": "東京都多摩市落合1-31", "nearest_station": "多摩センター站步行約 5–10 分鐘", "opening_hours": "約 9:00–17:00 或 18:00；每月有特定休館日，需查官網", "budget_jpy": "Day Passport 成人約 3,900–5,900 JPY；Afternoon Passport 約 2,500–3,800 JPY", "reservation": "需預先購票；可在官網或 Klook 等平台購買電子票", "links": [], "mapQuery": "Sanrio Puroland"}, {"id": "hamarikyu", "name": "濱離宮恩賜庭園", "type": ["庭園", "散步"], "city_area": "東京・中央區（汐留 / 濱松町）", "address": "東京都中央区浜離宮庭園1-1", "nearest_station": "汐留站步行約 5–7 分鐘；濱松町站步行約 12–15 分鐘", "opening_hours": "一般為 9:00–17:00，最後入園 16:30；12/29–1/1 休園", "budget_jpy": "成人約 300 JPY", "reservation": "一般參觀毋須預約", "links": [], "mapQuery": "Hama Rikyu Gardens"}, {"id": "asako_iwayanagi", "name": "PÂTISSERIE ASAKO IWAYANAGI", "type": ["甜點", "下午茶"], "city_area": "東京・世田谷區（等々力）", "address": "東京都世田谷区等々力4-4-5", "nearest_station": "東急大井町線「等々力站」步行約 3 分鐘", "opening_hours": "一般約 10:00–18:00；不定期休業", "budget_jpy": "午餐約 1,000–2,000 JPY；蛋糕點心約 500–1,500 JPY", "reservation": "內用座位建議預約，可透過電話或 Tabelog", "links": [{"label": "Tabelog", "url": "https://tabelog.com/en/tokyo/A1317/A131715/13189509/"}], "mapQuery": "Patisserie Asako Iwayanagi"}, {"id": "capybara_moffu", "name": "Capybara onsen moffu tokyo", "type": ["動物咖啡館", "水豚"], "city_area": "東京・澀谷區（原宿 / 神宮前）", "address": "東京都渋谷区神宮前1-6-9 Om169", "nearest_station": "JR 原宿站竹下通出口步行約 5 分鐘", "opening_hours": "約 11:00–20:00，30 分鐘或 1 小時制", "budget_jpy": "約 2,500–4,000 JPY，含飲料", "reservation": "必須預約；可透過 Klook、官網或電話", "links": [{"label": "Klook", "url": "https://www.klook.com/en-HK/activity/183156-capybara-cafe-moffu-tokyo/"}], "mapQuery": "Capybara onsen moffu tokyo"}, {"id": "ginza_orions", "name": "Ginza Orions", "type": ["餐廳", "Beer Bar"], "city_area": "東京・中央區（銀座）", "address": "東京都中央区銀座8-2-15 森ビルディング 1F", "nearest_station": "內幸町站步行約 4 分鐘", "opening_hours": "約 11:00–23:00；不定期休業", "budget_jpy": "一餐 + 啤酒約 2,000–4,000 JPY", "reservation": "建議預約；電話或 Tabelog 線上預約", "links": [{"label": "Tabelog", "url": "https://tabelog.com/en/tokyo/A1301/A130103/13292781/"}], "mapQuery": "Ginza Orions Tokyo"}, {"id": "meat_cheese_forne", "name": "Meat & Cheese Forne", "type": ["餐廳", "肉類", "起司"], "city_area": "東京・目黑區（中目黑）", "address": "東京都目黒区上目黒1-20-12 2F", "nearest_station": "中目黑站西口步行約 1 分鐘", "opening_hours": "午餐 11:30–15:00；晚餐 17:00–23:00", "budget_jpy": "平均約 3,500 JPY", "reservation": "可網上預約；Hot Pepper、電話或即時線上系統", "links": [{"label": "Hot Pepper", "url": "https://www.hotpepper.jp/strJ003599762/"}], "mapQuery": "Meat & Cheese Forne Nakameguro"}, {"id": "kurogi", "name": "Kurogi", "type": ["高級料理", "日式料理"], "city_area": "東京・港區（芝公園）", "address": "東京都港区芝公園1-7-10", "nearest_station": "大門站步行約 3 分鐘；濱松町站步行約 10 分鐘", "opening_hours": "周一至六 17:00– / 20:30–；周日休業", "budget_jpy": "約 20,000–40,000+ JPY", "reservation": "強烈建議預約；透過 TableCheck 或電話，提前 1–2 個月", "links": [{"label": "Shokuoku", "url": "https://shokuoku.com/restaurant/?rstid=33&ln=2"}], "mapQuery": "Kurogi Shibakoen"}, {"id": "sanrio_cafe_harajuku", "name": "SANRIO CAFE 原宿店", "type": ["主題咖啡館", "Sanrio"], "city_area": "東京・澀谷區（原宿）", "address": "東京都渋谷区神宮前1-16-4 竹下通り廣場 3F", "nearest_station": "JR 原宿站 / 明治神宮前站步行約 3–5 分鐘", "opening_hours": "約 11:00–20:00，全周開放", "budget_jpy": "約 1,500–3,000 JPY", "reservation": "建議預約座位；透過 Sanrio 官網或電話", "links": [{"label": "Sanrio 官方", "url": "https://stores.sanrio.co.jp/zh_hant/8864100"}], "mapQuery": "SANRIO CAFE Harajuku"}, {"id": "yamashiroya", "name": "Yamashiroya", "type": ["玩具店", "購物"], "city_area": "東京・台東區（淺草）", "address": "東京都台東区浅草1-1-9", "nearest_station": "淺草站步行約 5 分鐘", "opening_hours": "一般 10:00–18:00；不定期休業", "budget_jpy": "購物約 1,000–5,000 JPY", "reservation": "不需預約", "links": [], "mapQuery": "Yamashiroya Asakusa"}, {"id": "samoyed_moffu", "name": "Samoyed Lounge moffu", "type": ["動物咖啡館", "薩摩耶"], "city_area": "東京・澀谷區（原宿）", "address": "東京都渋谷区神宮前3-21-21 Aristo 原宿 B1F", "nearest_station": "JR 原宿站竹下口步行約 8 分鐘；明治神宮前站步行約 6 分鐘", "opening_hours": "平日 11:00–20:00；土日祝 10:00–20:00", "budget_jpy": "約 4,000 JPY（1 小時 + 無限暢飲）", "reservation": "必須預約；官網、TableCheck、Hot Pepper 或電話", "links": [{"label": "官網", "url": "https://samoyedmoffu.com/"}], "mapQuery": "Samoyed Lounge moffu Harajuku"}, {"id": "pignic", "name": "pignic cafe yoyogipark", "type": ["動物咖啡館", "迷你豬"], "city_area": "東京・澀谷區（代代木公園）", "address": "東京都渋谷区富ヶ谷1-2-5", "nearest_station": "代代木公園站步行約 3–5 分鐘", "opening_hours": "約 10:00–18:00；視季節調整", "budget_jpy": "約 2,000–3,500 JPY", "reservation": "建議預約；官網或 Klook 線上選時段", "links": [], "mapQuery": "pignic cafe yoyogipark"}, {"id": "mipig_harajuku", "name": "mipig cafe Harajuku", "type": ["動物咖啡館", "迷你豬"], "city_area": "東京・澀谷區（原宿）", "address": "東京都渋谷区神宮前3-20-3", "nearest_station": "原宿站或明治神宮前站步行約 5 分鐘", "opening_hours": "約 11:00–20:00；無固定休息日", "budget_jpy": "約 1,800–3,000 JPY", "reservation": "必須預約；透過官網線上預約", "links": [{"label": "預約", "url": "https://booking.ebica.jp/webrsv/vacant/e020035901/31382?isfixshop=true&language=en"}], "mapQuery": "mipig cafe Harajuku"}, {"id": "mameshiba_cafe", "name": "Harajuku Mame Shiba Cafe", "type": ["動物咖啡館", "豆柴"], "city_area": "東京・澀谷區（原宿）", "address": "東京都渋谷区神宮前1-7-1", "nearest_station": "原宿站步行約 5 分鐘；明治神宮前站步行約 3 分鐘", "opening_hours": "約 10:00–20:00；全年營業", "budget_jpy": "約 1,500–2,800 JPY", "reservation": "門票通常於活動當天在商店出售", "links": [], "mapQuery": "Harajuku Mame Shiba Cafe"}];
+
+function googleMapsUrl(q){return 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(q);} 
+function googleMapsDirectionsUrl(q){return 'https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(q) + '&travelmode=transit';}
+
+const placeState = {};
+places.forEach(p => { placeState[p.id] = { visited:false }; });
+
+function switchTab(target){document.querySelectorAll('[data-tab]').forEach(t=>t.classList.toggle('active', t.getAttribute('data-tab')===target));document.querySelectorAll('[data-view]').forEach(v=>v.classList.toggle('hidden', v.getAttribute('data-view')!==target));}
+document.querySelectorAll('.tab-pill, .nav [data-tab]').forEach(btn=>btn.addEventListener('click',()=>{const tab=btn.getAttribute('data-tab'); if(tab) switchTab(tab);}));
+
+const daysWrap=document.getElementById('daysWrap');
+function badgeClass(t){if(t.includes('壽司')||t.includes('散步')||t.includes('保留')||t.includes('完全')) return 'b2'; if(t.includes('預約')||t.includes('傍晚')||t.includes('收尾')) return 'b3'; return 'b1';}
+function renderItinerary(){daysWrap.innerHTML=''; itineraryDays.forEach((d,idx)=>{const card=document.createElement('div');card.className='day-card'+(idx===0?' open':'');const timeline = d.slots.map(slot=>`<div class="slot"><div class="time">${slot.timeLabel}</div><div class="content"><div class="row"><div class="place">${slot.place}</div>${(slot.tags||[]).map(t=>`<span class="badge ${badgeClass(t)}">${t}</span>`).join('')}</div><div class="meta">${(slot.detail||[]).map(x=>`<div>${x}</div>`).join('')}</div></div></div>`).join('');card.innerHTML=`<button class="day-toggle"><div><div class="day-title">Day ${d.day}｜${d.title}</div><div class="day-sub">${d.subtitle}</div></div><div class="arrow">⌄</div></button><div class="timeline">${timeline}</div>`;daysWrap.appendChild(card);});document.querySelectorAll('.day-toggle').forEach(btn=>btn.addEventListener('click',()=>btn.parentElement.classList.toggle('open')));}
+
+const sectionsWrap=document.getElementById('todoSections'); const summary=document.getElementById('todoSummary'); const bar=document.getElementById('progressBar');
+function updateProgress(){let total=0,done=0;todoSections.forEach(sec=>sec.items.forEach(i=>{total++; if(i.done) done++;}));summary.textContent=`${done} / ${total}`;bar.style.width=total?`${done/total*100}%`:'0%';}
+function renderTodos(){sectionsWrap.innerHTML='';todoSections.forEach(sec=>{const card=document.createElement('div');card.className='todo-card';const list=sec.items.map((item,idx)=>`<div class="todo${item.done?' done':''}" data-sec="${sec.id}" data-idx="${idx}"><div class="check"></div><div class="todo-main">${item.label}</div></div>`).join('');card.innerHTML=`<div class="todo-title">${sec.title}</div><div class="todo-list">${list}</div>`;sectionsWrap.appendChild(card);});document.querySelectorAll('.todo').forEach(el=>el.addEventListener('click',()=>{const sec=todoSections.find(s=>s.id===el.dataset.sec);const item=sec.items[+el.dataset.idx];item.done=!item.done;el.classList.toggle('done');updateProgress();}));updateProgress();}
+
+const placeList=document.getElementById('placeList');
+let currentPlaceFilter = 'all';
+function placeCategory(p){
+  const t = (p.type || []).join(' ');
+  const n = p.name || '';
+  if (t.includes('動物咖啡館') || t.includes('水豚') || t.includes('薩摩耶') || t.includes('迷你豬') || t.includes('豆柴') || n.toLowerCase().includes('moffu') || n.toLowerCase().includes('mipig')) return 'animal';
+  if (t.includes('餐廳') || t.includes('甜點') || t.includes('下午茶') || t.includes('主題咖啡館') || t.includes('海鮮') || t.includes('Beer Bar') || t.includes('高級料理') || t.includes('日式料理') || t.includes('肉類') || t.includes('起司')) return 'food';
+  return 'fun';
+}
+function placeCategoryLabel(cat){
+  if (cat === 'food') return '飲食';
+  if (cat === 'animal') return '動物 cafe';
+  return '玩樂';
+}
+function renderPlaces(){
+  placeList.innerHTML='';
+  const filtered = places.filter(p => currentPlaceFilter === 'all' ? true : placeCategory(p) === currentPlaceFilter);
+  filtered.forEach(p=>{const state = placeState[p.id] || {visited:false}; const linkBtns=(p.links||[]).map(l=>`<a class="btn btn-soft" href="${l.url}" target="_blank" rel="noopener noreferrer">${l.label}</a>`).join('');const el=document.createElement('div');el.className='place-card';const cat = placeCategory(p);el.innerHTML=`<div class="place-top"><div><div class="place-name">${p.name}</div><div class="place-city">${p.city_area}</div></div></div><div class="tags"><span class="tag">${placeCategoryLabel(cat)}</span>${(p.type||[]).map(t=>`<span class="tag">${t}</span>`).join('')}</div><div class="info"><div><strong>地址：</strong>${p.address}</div><div><strong>最近車站：</strong>${p.nearest_station}</div><div><strong>開放時間：</strong>${p.opening_hours}</div><div><strong>預算：</strong>${p.budget_jpy}</div><div><strong>預約：</strong>${p.reservation}</div></div><div class="actions"><a class="btn btn-primary" href="${googleMapsUrl(p.mapQuery || p.address || p.name)}" target="_blank" rel="noopener noreferrer">查看地圖</a><a class="btn btn-primary" href="${googleMapsDirectionsUrl(p.mapQuery || p.address || p.name)}" target="_blank" rel="noopener noreferrer">導航去這裡</a><button class="btn btn-soft visited-btn ${state.visited ? 'active' : ''}" data-place-id="${p.id}" data-action="visited">${state.visited ? '去過了 ✓' : '還沒去 ○'}</button>${linkBtns}</div>`;placeList.appendChild(el);});
+ document.querySelectorAll('[data-action="visited"]').forEach(btn=>btn.addEventListener('click',(e)=>{e.preventDefault(); const id=btn.dataset.placeId; placeState[id].visited=!placeState[id].visited; renderPlaces();}));
+ document.querySelectorAll('[data-place-filter]').forEach(btn=>btn.classList.toggle('active', btn.getAttribute('data-place-filter')===currentPlaceFilter));
+}
+document.querySelectorAll('[data-place-filter]').forEach(btn=>btn.addEventListener('click',()=>{currentPlaceFilter = btn.getAttribute('data-place-filter'); renderPlaces();}));
+
+
+const tickets = [
+  {id:'t1', title:'Shibuya Sky', city:'tokyo', date:'2026-05-08', time:'18:30', area:'澀谷', status:'booked', note:'看夜景前先打開 QR 截圖', qrLabel:'放 Shibuya Sky QR 截圖', links:[{label:'查看地圖', url:'https://www.google.com/maps/search/?api=1&query=Shibuya%20Sky'},{label:'官方頁面', url:'https://www.shibuya-scramble-square.com/sky/'}]},
+  {id:'t2', title:'teamLab Planets', city:'tokyo', date:'2026-05-10', time:'15:00', area:'豐洲', status:'booked', note:'建議提前 15 分鐘到場', qrLabel:'放 teamLab QR 截圖', links:[{label:'查看地圖', url:'https://www.google.com/maps/search/?api=1&query=teamLab%20Planets'},{label:'官方頁面', url:'https://www.teamlab.art/e/planets/'}]},
+  {id:'t3', title:'東京迪士尼樂園', city:'tokyo', date:'2026-05-11', time:'09:00', area:'舞濱', status:'booked', note:'可放入園 QR 與 App 預約截圖', qrLabel:'放迪士尼入園碼', links:[{label:'查看地圖', url:'https://www.google.com/maps/search/?api=1&query=Tokyo%20Disneyland'},{label:'官方頁面', url:'https://www.tokyodisneyresort.jp/en/tdl/'}]},
+  {id:'t4', title:'東京迪士尼海洋', city:'tokyo', date:'2026-05-12', time:'09:00', area:'舞濱', status:'pending', note:'若確定去再補票券資訊', qrLabel:'放 DisneySea 票券', links:[{label:'查看地圖', url:'https://www.google.com/maps/search/?api=1&query=Tokyo%20DisneySea'},{label:'官方頁面', url:'https://www.tokyodisneyresort.jp/en/tds/'}]},
+  {id:'t5', title:'Sanrio Puroland', city:'tokyo', date:'2026-05-13', time:'10:00', area:'多摩', status:'pending', note:'可放預約證明或購票截圖', qrLabel:'放 Puroland 票券', links:[{label:'查看地圖', url:'https://www.google.com/maps/search/?api=1&query=Sanrio%20Puroland'},{label:'官方頁面', url:'https://www.puroland.jp/language/en/'}]},
+  {id:'t6', title:'名古屋住宿 / 預約', city:'nagoya', date:'2026-05-15', time:'入住前', area:'名古屋', status:'booked', note:'可放飯店訂單、地址與入住資訊', qrLabel:'放飯店確認截圖', links:[{label:'查看地圖', url:'https://www.google.com/maps/search/?api=1&query=Nagoya%20Station'},{label:'Booking', url:'https://www.booking.com/'}]},
+  {id:'t7', title:'新幹線 / 交通票券', city:'nagoya', date:'2026-05-15', time:'移動日', area:'東京 → 名古屋', status:'pending', note:'可放 e-ticket、車次、座位資訊', qrLabel:'放交通 QR 或車票截圖', links:[{label:'SmartEX', url:'https://smart-ex.jp/en/index.php'},{label:'查看地圖', url:'https://www.google.com/maps/search/?api=1&query=Nagoya%20Station'}]}
+];
+let currentTicketFilter = 'all';
+function ticketStatusLabel(status){return status==='booked' ? '已預約' : '待補'}
+
+function ticketDayLabel(dateStr){
+  const start = new Date('2026-05-08T00:00:00');
+  const current = new Date(dateStr + 'T00:00:00');
+  const diff = Math.round((current - start) / 86400000) + 1;
+  if (diff >= 1 && diff <= 14) return `Day ${diff}`;
+  return '未指定';
+}
+
+function renderTickets(){
+  const wrap = document.getElementById('ticketList');
+  if(!wrap) return;
+  wrap.innerHTML = '';
+  const filtered = tickets.filter(t => {
+    if(currentTicketFilter==='all') return true;
+    if(currentTicketFilter==='booked') return t.status==='booked';
+    return t.city===currentTicketFilter;
+  });
+  filtered.forEach(t => {
+    const el = document.createElement('div');
+    el.className = 'place-card';
+    el.innerHTML = `<div class="ticket-top"><div><div class="place-name">${t.title}</div><div class="place-city">${t.area}</div></div><span class="ticket-status ${t.status==='pending' ? 'pending' : ''}">${ticketStatusLabel(t.status)}</span></div><div class="ticket-meta"><div><strong>日期：</strong>${t.date}</div><div><strong>對應行程：</strong>${ticketDayLabel(t.date)}</div><div><strong>時間：</strong>${t.time}</div><div><strong>備註：</strong>${t.note}</div></div><div class="qr-box">${t.qrLabel}</div><div class="actions">${t.links.map(l => `<a class="btn btn-primary" href="${l.url}" target="_blank" rel="noopener noreferrer">${l.label}</a>`).join('')}</div>`;
+    wrap.appendChild(el);
+  });
+  document.querySelectorAll('[data-ticket-filter]').forEach(btn => btn.classList.toggle('active', btn.getAttribute('data-ticket-filter')===currentTicketFilter));
+}
+document.addEventListener('click', (e) => {
+  const btn = e.target.closest('[data-ticket-filter]');
+  if(!btn) return;
+  currentTicketFilter = btn.getAttribute('data-ticket-filter');
+  renderTickets();
+});
+
+const weatherConfig = {
+  tokyo: {
+    label:'東京',
+    days:[
+      {date:'2026-05-08', code:2, max:24, min:18, rain:20, rainMm:0.2},
+      {date:'2026-05-09', code:3, max:23, min:17, rain:35, rainMm:1.1},
+      {date:'2026-05-10', code:61, max:21, min:16, rain:70, rainMm:6.8},
+      {date:'2026-05-11', code:1, max:25, min:18, rain:10, rainMm:0},
+      {date:'2026-05-12', code:2, max:24, min:18, rain:25, rainMm:0.4},
+      {date:'2026-05-13', code:80, max:22, min:17, rain:60, rainMm:4.2},
+      {date:'2026-05-14', code:0, max:26, min:19, rain:5, rainMm:0}
+    ]
+  },
+  nagoya: {
+    label:'名古屋',
+    days:[
+      {date:'2026-05-15', code:2, max:25, min:18, rain:20, rainMm:0.3},
+      {date:'2026-05-16', code:63, max:22, min:17, rain:75, rainMm:7.5},
+      {date:'2026-05-17', code:3, max:23, min:17, rain:40, rainMm:1.4},
+      {date:'2026-05-18', code:1, max:26, min:19, rain:10, rainMm:0},
+      {date:'2026-05-19', code:2, max:25, min:18, rain:30, rainMm:0.8},
+      {date:'2026-05-20', code:80, max:23, min:18, rain:55, rainMm:3.6},
+      {date:'2026-05-21', code:0, max:27, min:19, rain:5, rainMm:0}
+    ]
+  }
+};
+let currentWeatherCity = 'tokyo';
+
+function weatherCodeToText(code){
+  const map = {0:'晴朗',1:'大致晴朗',2:'局部多雲',3:'陰天',45:'有霧',48:'霧凇',51:'毛毛雨',53:'毛毛雨',55:'毛毛雨',61:'小雨',63:'降雨',65:'大雨',71:'小雪',73:'降雪',75:'大雪',80:'陣雨',81:'陣雨',82:'強陣雨',95:'雷雨'};
+  return map[code] || '天氣變化';
+}
+function weatherCodeToIcon(code){
+  if (code === 0) return '☀️';
+  if (code === 1 || code === 2) return '🌤️';
+  if (code === 3) return '☁️';
+  if (code === 45 || code === 48) return '🌫️';
+  if ([51,53,55,61,63,80,81].includes(code)) return '🌦️';
+  if ([65,82].includes(code)) return '🌧️';
+  if ([71,73,75].includes(code)) return '❄️';
+  if (code === 95) return '⛈️';
+  return '🌈';
+}
+
+function loadWeather(cityKey){
+  currentWeatherCity = cityKey;
+  document.querySelectorAll('[data-weather-city]').forEach(btn => btn.classList.toggle('active', btn.getAttribute('data-weather-city')===cityKey));
+  const status = document.getElementById('weatherStatus');
+  const wrap = document.getElementById('weatherDays');
+  const c = weatherConfig[cityKey];
+  wrap.innerHTML = '';
+  c.days.forEach(day => {
+    const rainy = day.rain >= 50;
+    const card = document.createElement('div');
+    card.className = 'weather-card' + (rainy ? ' rainy' : '');
+    card.innerHTML = `
+      <div class="weather-top">
+        <div>
+          <div class="weather-date">${day.date}</div>
+          <div class="weather-desc">${weatherCodeToIcon(day.code)} ${weatherCodeToText(day.code)}${rainy ? ' ・ 記得帶傘' : ''}</div>
+        </div>
+        <div class="weather-icon">${weatherCodeToIcon(day.code)}</div>
+      </div>
+      <div class="weather-grid">
+        <div class="mini"><div class="k">🌡️ 最高溫</div><div class="v">${day.max}°C</div></div>
+        <div class="mini"><div class="k">🧊 最低溫</div><div class="v">${day.min}°C</div></div>
+        <div class="mini"><div class="k">☔️ 降雨機會</div><div class="v">${day.rain}%</div></div>
+      </div>
+      <div class="info" style="margin-top:10px">
+        <div><strong>💧 預估降雨量：</strong>${day.rainMm} mm</div>
+        ${rainy ? '<div class="rain-alert">☔ 雨天警示：建議帶傘 / 排室內行程</div>' : ''}
+      </div>
+    `;
+    wrap.appendChild(card);
+  });
+  status.textContent = `${c.label} 2026/5/8–5/21 旅行天氣卡已顯示`;
+}
+document.querySelectorAll('[data-weather-city]').forEach(btn => btn.addEventListener('click', () => loadWeather(btn.getAttribute('data-weather-city'))));
+
+
+
+const phrases = {
+  'zh-ja': [
+    '請問洗手間在哪裡？','這個多少錢？','可以刷卡嗎？','我想去這個地方','可以幫我拍照嗎？','麻煩不要香菜'
+  ],
+  'ja-zh': [
+    'トイレはどこですか？','これはいくらですか？','クレジットカードは使えますか？','ここに行きたいです','写真を撮ってもらえますか？','パクチー抜きでお願いします'
+  ]
+};
+function renderPhraseButtons(){
+  const wrap = document.getElementById('phraseButtons');
+  if(!wrap) return;
+  wrap.innerHTML = (phrases[currentTranslateMode] || []).map(p => `<button class="btn btn-soft phrase-btn" data-phrase="${p.replace(/"/g,'&quot;')}">${p}</button>`).join('');
+  document.querySelectorAll('[data-phrase]').forEach(btn => btn.addEventListener('click', () => {
+    document.getElementById('translateInput').value = btn.getAttribute('data-phrase');
+  }));
+}
+function updateTranslateMode(mode){
+  currentTranslateMode = mode;
+  document.querySelectorAll('[data-translate-mode]').forEach(btn => btn.classList.toggle('active', btn.getAttribute('data-translate-mode')===mode));
+  const input = document.getElementById('translateInput');
+  if(input){input.placeholder = mode === 'zh-ja' ? '例如：請問洗手間在哪裡？' : '例如：トイレはどこですか？';}
+  renderPhraseButtons();
+}
+document.querySelectorAll('[data-translate-mode]').forEach(btn => btn.addEventListener('click', () => updateTranslateMode(btn.getAttribute('data-translate-mode'))));
+document.getElementById('openGoogleTranslate').addEventListener('click', () => {
+  const text = document.getElementById('translateInput').value.trim();
+  const sl = currentTranslateMode === 'zh-ja' ? 'zh-TW' : 'ja';
+  const tl = currentTranslateMode === 'zh-ja' ? 'ja' : 'zh-TW';
+  const url = 'https://translate.google.com/?sl=' + encodeURIComponent(sl) + '&tl=' + encodeURIComponent(tl) + '&text=' + encodeURIComponent(text) + '&op=translate';
+  window.open(url, '_blank', 'noopener,noreferrer');
+});
+
+function speakText(text, lang){
+  if (!('speechSynthesis' in window)) {
+    const hint = document.getElementById('speechHint');
+    if (hint) hint.textContent = '你的瀏覽器目前不支援朗讀功能';
+    return;
+  }
+  window.speechSynthesis.cancel();
+  const utter = new SpeechSynthesisUtterance(text);
+  utter.lang = lang;
+  const voices = window.speechSynthesis.getVoices();
+  const matched = voices.find(v => v.lang === lang) || voices.find(v => v.lang.startsWith(lang.split('-')[0]));
+  if (matched) utter.voice = matched;
+  utter.rate = 0.95;
+  utter.pitch = 1;
+  window.speechSynthesis.speak(utter);
+  const hint = document.getElementById('speechHint');
+  if (hint) hint.textContent = '正在播放朗讀…';
+  utter.onend = () => { if (hint) hint.textContent = '朗讀完成'; };
+}
+if ('speechSynthesis' in window) {
+  window.speechSynthesis.onvoiceschanged = () => {};
+}
+document.getElementById('playTranslationText').addEventListener('click', () => {
+  const text = document.getElementById('translateInput').value.trim();
+  if (!text) {
+    const hint = document.getElementById('speechHint');
+    if (hint) hint.textContent = '請先輸入想朗讀的內容';
+    return;
+  }
+  const lang = currentTranslateMode === 'zh-ja' ? 'ja-JP' : 'zh-TW';
+  speakText(text, lang);
+});
+document.getElementById('stopTranslationText').addEventListener('click', () => {
+  if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+  const hint = document.getElementById('speechHint');
+  if (hint) hint.textContent = '已停止朗讀';
+});
+renderItinerary(); renderTodos(); renderPlaces(); updateTranslateMode('zh-ja'); loadWeather('tokyo');
+</script>
+</body>
+</html>
